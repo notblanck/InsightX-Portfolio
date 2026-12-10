@@ -99,6 +99,7 @@
       color: var(--muted);
     }
 
+    .nav-links a { padding-block: 8px; }
     .nav-links a[aria-current], .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
     .pill {
       display: inline-flex;
@@ -113,19 +114,10 @@
     }
 
     .pill:hover { background: var(--cta-hover); }
-    .nav-cta {
-      height: calc(42 * var(--n));
-      padding: 0 calc(16 * var(--n)) 0 calc(20 * var(--n));
-      border-radius: calc(12 * var(--n));
-      font-size: calc(15 * var(--n));
-    }
-
     .arrow { width: 1.067em; height: 1.067em; flex: none; }
     .dark-nav .nav-logo,
     .dark-nav .nav-links a:is([aria-current], :hover, :focus-visible) { color: #FFF; }
     .dark-nav .nav-links { color: #8C8F9A; }
-    .dark-nav .nav-cta { background: #FFF; color: var(--ink); }
-    .dark-nav .nav-cta:hover { background: var(--bg); }
 
     #story { position: relative; height: 1600vh; }
     .hero {
@@ -447,7 +439,15 @@
     .team-list p { color: #B9B4BC; line-height: 1.48; font-size: clamp(.875rem, 1.25vw, 1rem); }
 
     @media (width < 740px) { .team-list { grid-template-columns: 1fr; } }
-    @media (width < 820px) { .nav-links { display: none; } }
+    @media (width < 820px) {
+      .nav-logo { width: clamp(96px, 31vw, 150px); }
+      .nav-links {
+        position: static;
+        translate: none;
+        gap: clamp(8px, 2.8vw, 18px);
+        font-size: clamp(.6875rem, 3vw, .875rem);
+      }
+    }
     .mobile .process { top: 17%; }
     .mobile .sky-top { top: 84px; left: 16px; }
     .mobile .sky-bottom { right: 16px; bottom: 28px; }
@@ -514,13 +514,9 @@
     </a>
     <div class="nav-links">
       <a href="#top" aria-current="location">Home</a>
+      <a href="#work">Collections</a>
       <a href="#team">Our Team</a>
-      <a href="#work">Cases</a>
-      <a href="#product">Features</a>
-      <a href="#product">Pricing</a>
-      <a href="#manifesto">Contact</a>
     </div>
-    <a class="pill nav-cta" href="#work">View Collections <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
 
   <main>
@@ -645,7 +641,6 @@
       const nav = document.querySelector('.site-nav');
       const logo = nav.querySelector('.nav-logo');
       const navLinks = [...nav.querySelectorAll('.nav-links a')];
-      const navCta = nav.querySelector('.nav-cta');
       const heroTitle = document.querySelector('.hero-title');
       const letters = heroTitle.querySelector('.letters');
       const icons = heroTitle.querySelector('.icons');
@@ -1033,8 +1028,6 @@
           link.style.opacity = progress;
           link.style.transform = 'translateY(' + (6 * (1 - progress)) + 'px)';
         });
-        const wipe = (1 - easeOut(range(time, .23, .42))) * 100;
-        navCta.style.clipPath = wipe ? 'inset(0 0 0 ' + wipe + '% round ' + 12 * navUnit + 'px)' : '';
       }
 
       function renderHero(rawY, time) {
@@ -1194,10 +1187,10 @@
 
       function updateNav(p, rawY) {
         document.body.classList.toggle('dark-nav', rawY >= manifestoTop || (!motion.matches && p > .985));
-        const destination = rawY + 1 >= about.offsetTop ? '#team' :
-          rawY >= manifestoTop ? '#manifesto' :
-          (motion.matches ? rawY >= sky.offsetTop - H * .25 : p >= .62) ? '#product' :
-          (motion.matches ? rawY >= storyTop + H * .6 : p >= .075) ? '#work' : '#top';
+        const inCollections = motion.matches
+          ? rawY >= storyTop + H * .6 && rawY < sky.offsetTop - H * .25
+          : p >= .075 && p < .62;
+        const destination = rawY + 1 >= about.offsetTop ? '#team' : inCollections ? '#work' : '#top';
 
         if (destination === activeNav) return;
         activeNav = destination;
@@ -1214,7 +1207,7 @@
         resize();
         if (!motion.matches) return;
 
-        for (const element of [logo, navCta, heroTitle, letters, plane, process, sky, camera, plate, video, blackout, track,
+        for (const element of [logo, heroTitle, letters, plane, process, sky, camera, plate, video, blackout, track,
           ...navLinks, ...heroLetters, ...processWords, ...skyWords, subline, processCta]) {
           element.style.removeProperty('opacity');
           element.style.removeProperty('transform');
