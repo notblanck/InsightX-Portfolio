@@ -1,138 +1,1319 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2f2ed" />
-    <meta name="description" content="InsightX is a cross-functional team turning complex questions into clear next steps." />
-    <meta property="og:title" content="InsightX — Clarity, in practice" />
-    <meta property="og:description" content="A portfolio and collective resume for the InsightX team." />
-    <meta property="og:type" content="website" />
-    <title>InsightX — Clarity, in practice</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header" id="top">
-      <a class="small-brand" href="#top" aria-label="InsightX home">
-        <span class="brand-mark" aria-hidden="true">IX</span>
-        <span>InsightX</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#team">The team</a>
-        <a href="#work">The work</a>
-        <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1ECEA">
+  <meta property="og:title" content="InsightX">
+  <title>InsightX</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("assets/inter-v20-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-intro">
-          <div>
-            <p class="hero-kicker">A portfolio for curious minds.</p>
-            <p class="hero-deck">We make the complex<br />clear enough to move.</p>
+    :root {
+      --bg: #F1ECEA;
+      --ink: #1F2430;
+      --muted: #938B90;
+      --dark: #12141B;
+      --sky1: #C0C9D9;
+      --sky2: #EFCEBE;
+      --peach: #DDAD95;
+      --lavender: #B0AEC6;
+      --harbour: #7DA3BB;
+      --sand: #EBC9AE;
+      --rose: #BF9FA5;
+      --slate: #4C6165;
+      --ice: #BAD9E6;
+      --subline: #5B5A62;
+      --sky-grey: #8D8893;
+      --manifesto-grey: #6E7180;
+      --cta-hover: #2E3546;
+      --u: 1px;
+      --n: 1px;
+      --hfs: 7.4vw;
+      --ic: calc(var(--hfs) * .62);
+      --pfs: 3.35vw;
+      --sfs: 4.2vw;
+      --mfs: 5vw;
+      --camw: 19vw;
+      --nav-height: calc(86 * var(--n));
+      --ease-out: cubic-bezier(.333333,1,.666667,1);
+      --back-out: cubic-bezier(.333333,1.383333,.666667,1);
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 1rem Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      padding-inline: calc(40 * var(--n));
+      pointer-events: none;
+    }
+
+    .site-nav > * { pointer-events: auto; }
+    .nav-logo {
+      display: grid;
+      align-items: center;
+      width: clamp(126px, 14vw, 192px);
+      min-height: 38px;
+      color: #0B0F1A;
+    }
+    .nav-logo svg { display: block; width: 100%; }
+    .nav-links {
+      position: absolute;
+      left: 50%;
+      translate: -50% 0;
+      display: flex;
+      align-items: center;
+      gap: calc(28 * var(--n));
+      white-space: nowrap;
+      font-size: calc(15 * var(--n));
+      font-weight: 400;
+      letter-spacing: -.005em;
+      color: var(--muted);
+    }
+
+    .nav-links a[aria-current], .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
+    .pill {
+      display: inline-flex;
+      width: max-content;
+      align-items: center;
+      justify-content: center;
+      gap: .55em;
+      background: var(--ink);
+      color: var(--bg);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .pill:hover { background: var(--cta-hover); }
+    .nav-cta {
+      height: calc(42 * var(--n));
+      padding: 0 calc(16 * var(--n)) 0 calc(20 * var(--n));
+      border-radius: calc(12 * var(--n));
+      font-size: calc(15 * var(--n));
+    }
+
+    .arrow { width: 1.067em; height: 1.067em; flex: none; }
+    .dark-nav .nav-logo,
+    .dark-nav .nav-links a:is([aria-current], :hover, :focus-visible) { color: #FFF; }
+    .dark-nav .nav-links { color: #8C8F9A; }
+    .dark-nav .nav-cta { background: #FFF; color: var(--ink); }
+    .dark-nav .nav-cta:hover { background: var(--bg); }
+
+    #story { position: relative; height: 1600vh; }
+    .hero {
+      position: absolute;
+      z-index: 9;
+      inset: 0 0 auto;
+      height: 100vh;
+      overflow: clip;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      position: absolute;
+      top: 41%;
+      width: 100%;
+      height: 0;
+      font-size: var(--hfs);
+      font-weight: 560;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+
+    .letters, .icons { position: absolute; inset: 0 0 auto; height: 1em; }
+    .letters { display: flex; justify-content: center; white-space: pre; }
+    .letters span { display: inline-block; }
+    .motion-ready .letters {
+      display: block;
+      width: max-content;
+      visibility: hidden;
+    }
+
+    .motion-ready .letters span { visibility: visible; opacity: 0; }
+    .icons svg {
+      position: absolute;
+      top: 50%;
+      width: var(--ic);
+      height: var(--ic);
+      margin-top: calc(-.5 * var(--ic));
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .sprite { background-repeat: no-repeat; }
+    .plane {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: calc(62 * var(--u));
+      aspect-ratio: 1;
+      margin: calc(-31 * var(--u));
+      background-image: var(--stickers-large);
+      opacity: 0;
+    }
+
+    .stage, .manifesto-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    .stage { background: var(--bg); }
+    .process {
+      position: absolute;
+      z-index: 4;
+      top: 20%;
+      inset-inline: 0;
+      padding-inline: 16px;
+      text-align: center;
+      font-size: var(--pfs);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .process h2 {
+      font-size: 1em;
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -.03em;
+    }
+
+    .line { display: block; white-space: nowrap; }
+    .process .word, .sky-words .word, .chip { display: inline-block; }
+    .process .muted { color: var(--muted); }
+    .chip {
+      width: 1.05em;
+      height: .92em;
+      border-radius: .16em;
+      vertical-align: -.12em;
+      margin-inline: .14em;
+      background: var(--sky1) url("assets/educhain-screen.webp") 100% center / cover;
+      box-shadow: 0 .06em .18em rgba(31,36,48,.18);
+    }
+
+    .subline {
+      margin-top: calc(.42 * var(--pfs));
+      font-size: .27em;
+      font-weight: 400;
+      color: var(--subline);
+    }
+
+    .process-cta {
+      height: calc(.64 * var(--pfs));
+      margin-top: calc(.38 * var(--pfs));
+      padding: 0 calc(.28 * var(--pfs)) 0 calc(.32 * var(--pfs));
+      border-radius: calc(.2 * var(--pfs));
+      font-size: .25em;
+      pointer-events: auto;
+    }
+
+    .cards { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+    .card {
+      --card-inset: calc(var(--cw) * .065px);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: calc(var(--cw) * 1px);
+      height: calc(var(--cw) * 1.32px);
+      margin: calc(var(--cw) * -.66px) 0 0 calc(var(--cw) * -.5px);
+      padding: var(--card-inset);
+      overflow: hidden;
+      border-radius: calc(var(--cw) * .075px);
+      box-shadow: 0 calc(var(--cw) * .03px) calc(var(--cw) * .09px) rgba(31,36,48,.16),
+        inset 0 0 0 1px rgba(255,255,255,.35);
+      background-color: var(--sky1);
+      opacity: 0;
+    }
+
+    .card img { display: block; width: 100%; height: auto; max-height: 100%; min-height: 0; object-fit: contain; }
+    .card[href][data-visible] { pointer-events: auto; }
+    .card[href]:focus-visible { outline-color: var(--ink); outline-offset: 3px; }
+    .card-name {
+      position: absolute;
+      top: var(--card-inset);
+      left: var(--card-inset);
+      max-width: calc(100% - 2 * var(--card-inset));
+      padding: .36em .56em;
+      border-radius: .42em;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: clamp(9px, calc(var(--cw) * .056px), 14px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .card[href]:is(:hover, :focus-visible) .card-name { background: var(--ink); color: var(--bg); }
+
+    .sky {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      overflow: hidden;
+      visibility: hidden;
+      background: linear-gradient(var(--sky1), var(--sky2));
+    }
+
+    .sky-plate, .sky-video {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+    }
+
+    .sky-plate { background: var(--sky-plate) center / cover; }
+    .sky-video {
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .sky-video.playing { opacity: .78; }
+    .camera {
+      position: absolute;
+      top: 51%;
+      left: 50%;
+      width: var(--camw);
+      aspect-ratio: 1.094;
+      translate: -50% -50%;
+      transform-origin: 54% 31%;
+      background-image: var(--camera);
+      filter: drop-shadow(0 calc(var(--camw) * .12) calc(var(--camw) * .08) rgba(60,52,70,.22));
+    }
+
+    .sky-words {
+      position: absolute;
+      z-index: 1;
+      color: var(--ink);
+      font-size: var(--sfs);
+      line-height: 1.06;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+
+    .sky-words .muted { color: var(--sky-grey); }
+    .sky-top { top: calc(104 * var(--n)); left: calc(40 * var(--n)); }
+    .sky-bottom { right: calc(40 * var(--n)); bottom: calc(46 * var(--n)); text-align: right; }
+    .blackout { position: absolute; z-index: 8; inset: 0; background: var(--dark); opacity: 0; pointer-events: none; }
+
+    #manifesto { position: relative; height: 950vh; color: #FFF; background: var(--dark); }
+    .manifesto-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: .32em;
+      padding-right: 30vw;
+      white-space: nowrap;
+      font-size: var(--mfs);
+      line-height: 1;
+      letter-spacing: -.03em;
+      transform: translateY(-50%);
+    }
+
+    .manifesto-intro { position: relative; font-size: .72em; }
+    .manifesto-intro p + p { margin-top: .26em; }
+    .manifesto-word { display: inline-block; }
+    .manifesto-word.muted { color: var(--manifesto-grey); }
+    .manifesto-word .character { display: inline-block; transform-origin: bottom left; }
+    .manifesto-stack { display: grid; justify-items: start; gap: .14em; }
+    .sticker {
+      position: relative;
+      display: inline-block;
+      width: max-content;
+      padding: .28em .62em .3em;
+      border-radius: .16em;
+      background: var(--sticker);
+      color: var(--ink);
+      font-size: .42em;
+      letter-spacing: -.01em;
+      box-shadow: 0 .12em .3em rgba(0,0,0,.35);
+      rotate: var(--tilt, 0deg);
+    }
+
+    .sticker.dot::after {
+      content: "";
+      position: absolute;
+      top: .18em;
+      right: .18em;
+      width: .12em;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .small-sticker { padding: .3em .6em; font-size: .24em; }
+    .intro-sticker { position: absolute; font-size: calc(.24em / .72); }
+    .object {
+      display: block;
+      width: var(--object-width);
+      background-image: var(--stickers);
+      rotate: var(--tilt, 0deg);
+    }
+
+    .sparkle { display: block; width: .34em; height: .34em; color: #F4E3D3; }
+    .motion-ready .manifesto-word .character, .motion-ready .pop { opacity: 0; }
+    .motion-ready .revealed .manifesto-word .character,
+    .motion-ready .manifesto-word.revealed .character {
+      animation: manifesto-letter .5s var(--ease-out) calc(var(--letter-index) * 35ms) both;
+    }
+
+    .motion-ready .pop.revealed, .motion-ready .revealed .pop {
+      animation: manifesto-pop .5s var(--back-out) 120ms both;
+    }
+
+    @keyframes manifesto-letter {
+      from { opacity: 0; transform: translateY(.55em) rotate(14deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0); }
+    }
+
+    @keyframes manifesto-pop {
+      from { opacity: 0; transform: scale(0) rotate(calc(-14deg - var(--tilt, 0deg))); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
+    .about-us {
+      min-height: 100svh;
+      padding: calc(var(--nav-height) + clamp(24px, 4vw, 60px)) clamp(18px, 6vw, 92px) clamp(48px, 7vw, 90px);
+      background: var(--dark);
+      color: var(--bg);
+    }
+
+    .about-us:focus { outline: none; }
+    .about-inner { max-width: 1240px; margin-inline: auto; }
+    .about-inner > h2 {
+      margin-bottom: clamp(24px, 4vw, 50px);
+      font-size: clamp(44px, 6.8vw, 92px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 550;
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(22px, 5vw, 72px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .team-list li {
+      display: grid;
+      grid-template-columns: clamp(82px, 12vw, 140px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 28px);
+      padding-block: 20px;
+      border-top: 1px solid var(--cta-hover);
+    }
+
+    .team-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9px; }
+    .team-list h3 { margin: 0 0 8px; font-size: clamp(1.2rem, 2.75vw, 2.55rem); font-weight: 550; letter-spacing: -.045em; }
+    .team-list p { color: #B9B4BC; line-height: 1.48; font-size: clamp(.875rem, 1.25vw, 1rem); }
+
+    @media (width < 740px) { .team-list { grid-template-columns: 1fr; } }
+    @media (width < 820px) { .nav-links { display: none; } }
+    .mobile .process { top: 17%; }
+    .mobile .sky-top { top: 84px; left: 16px; }
+    .mobile .sky-bottom { right: 16px; bottom: 28px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #story, #manifesto, .stage, .manifesto-stage { height: auto; }
+      #story { overflow-x: clip; }
+      .hero, .stage, .manifesto-stage { position: static; }
+      .stage { overflow: visible; }
+      .process {
+        position: relative;
+        padding-block: 2em;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .process .line { white-space: normal; }
+
+      .cards { bottom: auto; height: 100vh; height: 100svh; overflow: hidden; }
+      .sky { position: relative; min-height: 100vh; min-height: 100svh; visibility: visible; }
+      .sky-video, .blackout { display: none; }
+      .manifesto-track {
+        position: static;
+        flex-wrap: wrap;
+        width: auto;
+        padding: 2em 6vw;
+        white-space: normal;
+        transform: none;
+      }
+
+      .manifesto-intro { margin-block: 1em; }
+      .mobile .process { top: auto; }
+    }
+
+  </style>
+</head>
+<body id="top">
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <filter id="wordmark-luminance" color-interpolation-filters="sRGB">
+      <feColorMatrix values="-1.08 0 0 0 1.046 -1.08 0 0 0 1.046 -1.08 0 0 0 1.046 0 0 0 1 0"/>
+    </filter>
+    <symbol id="insightx-wordmark-art" viewBox="0 0 1298 192">
+        <mask id="insightx-wordmark" maskUnits="userSpaceOnUse" x="0" y="0" width="1298" height="192">
+          <image href="assets/insightx-logo.png" width="1298" height="192" filter="url(#wordmark-luminance)"/>
+        </mask>
+        <g mask="url(#insightx-wordmark)">
+          <path fill="currentColor" d="M0 0h1070v192H0z"/>
+          <path fill="#0B7A6A" d="M1070 0h228v192h-228z"/>
+        </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 16 16">
+      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/>
+    </symbol>
+  </svg>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav-logo" href="#top" aria-label="InsightX home">
+      <svg viewBox="0 0 1298 192" aria-hidden="true">
+        <use href="#insightx-wordmark-art"/>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="#top" aria-current="location">Home</a>
+      <a href="#team">Our Team</a>
+      <a href="#work">Cases</a>
+      <a href="#product">Features</a>
+      <a href="#product">Pricing</a>
+      <a href="#manifesto">Contact</a>
+    </div>
+    <a class="pill nav-cta" href="#work">View Collections <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </nav>
+
+  <main>
+    <section id="story" aria-label="InsightX">
+      <header class="hero">
+        <h1 class="hero-title" aria-label="InsightX">
+          <span class="letters" aria-hidden="true">InsightX</span>
+          <span class="icons" aria-hidden="true"></span>
+        </h1>
+        <div class="sprite plane" aria-hidden="true"></div>
+      </header>
+
+      <div class="stage">
+        <div class="process" id="process">
+          <h2>
+            <span class="line"><span class="word muted">From</span> <span class="word">shore</span><span class="word chip" aria-hidden="true"></span><span class="sr-only"> </span><span class="word muted">to</span> <span class="word">product</span></span>
+            <span class="line"><span class="word">built</span> <span class="word muted">through</span> <span class="word">real</span> <span class="word">process</span></span>
+          </h2>
+          <p class="subline">Turning concepts into working digital products.</p>
+          <a class="pill process-cta" href="#collections">View All Collections <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+
+        <div class="cards" id="collections" role="group" aria-label="Selected projects"></div>
+
+        <section class="sky" id="product" aria-label="Real products that run">
+          <div class="sky-plate" aria-hidden="true"></div>
+          <video class="sky-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="sprite camera" aria-hidden="true"></div>
+          <p class="sky-words sky-top"><span class="word muted">Not</span> <span class="word muted">just</span> <span class="word">visuals</span></p>
+          <p class="sky-words sky-bottom"><span class="word muted">Real</span> <span class="word">products</span> <span class="word muted">that</span> <span class="word">run</span></p>
+        </section>
+
+        <div class="blackout" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="manifesto" aria-label="Manifesto">
+      <div class="manifesto-stage">
+        <div class="manifesto-track">
+          <div class="manifesto-intro" data-reveal>
+            <p><span class="manifesto-word muted">Designing</span> <span class="manifesto-word">motion</span></p>
+            <p><span class="manifesto-word">that</span> <span class="manifesto-word">moves</span> <span class="manifesto-word muted">people.</span></p>
+            <span class="sticker pop small-sticker intro-sticker" style="--sticker:var(--sky2);--tilt:-6deg;top:calc(-.684 * var(--mfs));left:0">motion studio</span>
+            <span class="sticker pop small-sticker intro-sticker" style="--sticker:var(--sand);--tilt:-4deg;top:calc(-.792 * var(--mfs));left:calc(2.448 * var(--mfs))">since the tide turned</span>
+            <span class="sticker pop small-sticker intro-sticker" style="--sticker:var(--ice);--tilt:4deg;bottom:calc(-.72 * var(--mfs));left:calc(.432 * var(--mfs))">coast to coast</span>
           </div>
-          <a class="pill-link" href="#contact">BOOK A CONVERSATION <span aria-hidden="true">↗</span></a>
+          <span class="sprite object pop" data-reveal data-sprite="conch" style="--object-width:1.25em;--tilt:-12deg" aria-hidden="true"></span>
+          <span class="manifesto-word muted" data-reveal>Crafting</span>
+          <span class="manifesto-stack" data-reveal>
+            <span class="sticker pop dot" style="--sticker:var(--peach);--tilt:-8deg">tidal</span>
+            <span class="sticker pop small-sticker" style="--sticker:var(--lavender);--tilt:6deg">and immersive</span>
+          </span>
+          <span class="manifesto-word muted" data-reveal>animation</span>
+          <span class="manifesto-word" data-reveal>experiences.</span>
+          <svg class="sparkle pop" data-reveal aria-hidden="true"><use href="#star"/></svg>
+          <span class="sprite object pop" data-reveal data-sprite="pearl" style="--object-width:.8em" aria-hidden="true"></span>
+          <span class="manifesto-word" data-reveal>The</span>
+          <span class="manifesto-word" data-reveal>ocean</span>
+          <span class="manifesto-word muted" data-reveal>–</span>
+          <span class="manifesto-word muted" data-reveal>is</span>
+          <span class="manifesto-word muted" data-reveal>a</span>
+          <span class="sticker pop" data-reveal style="--sticker:var(--sky2);--tilt:-8deg">tidal</span>
+          <span class="sprite object pop" data-reveal data-sprite="conch" style="--object-width:1.05em;--tilt:10deg" aria-hidden="true"></span>
+          <span class="sprite object pop" data-reveal data-sprite="pearl" style="--object-width:.5em" aria-hidden="true"></span>
+          <svg class="sparkle pop" data-reveal aria-hidden="true"><use href="#star"/></svg>
+          <span class="sticker pop" data-reveal style="--sticker:var(--lavender);--tilt:3deg">coastal</span>
+          <span class="manifesto-word muted" data-reveal>and</span>
+          <span class="manifesto-word muted" data-reveal>a</span>
+          <span class="sticker pop" data-reveal style="--sticker:var(--ice);--tilt:-10deg">drift</span>
+          <span class="sprite object pop" data-reveal data-sprite="capsule" style="--object-width:1.05em;--tilt:-8deg" aria-hidden="true"></span>
+          <span class="manifesto-word" data-reveal>atelier</span>
+          <span class="manifesto-word" data-reveal>that</span>
+          <span class="manifesto-word" data-reveal>brings</span>
+          <span class="manifesto-word" data-reveal>brands,</span>
+          <span class="manifesto-word" data-reveal>stories,</span>
+          <span class="manifesto-word muted" data-reveal>and</span>
+          <span class="manifesto-word" data-reveal>experiences</span>
+          <span class="manifesto-word muted" data-reveal>to</span>
+          <span class="manifesto-word muted" data-reveal>life</span>
+          <span class="manifesto-word muted" data-reveal>through</span>
+          <span class="manifesto-word" data-reveal>art,</span>
+          <span class="manifesto-word" data-reveal>design,</span>
+          <span class="manifesto-word muted" data-reveal>and</span>
+          <span class="manifesto-word" data-reveal>technology.</span>
         </div>
+      </div>
+    </section>
+    <section class="about-us" id="team" aria-labelledby="about-title" tabindex="-1">
+      <div class="about-inner">
+        <h2 id="about-title">About Us</h2>
+        <ul class="team-list">
+          <li>
+            <img src="assets/team/aswin-r.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
+            <div><h3>Aswin R</h3><p>Team Lead<br>Product Lead</p></div>
+          </li>
+          <li>
+            <img src="assets/team/dinesh-karthik-r.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
+            <div><h3>Dinesh Karthik R</h3><p>Engineer Lead<br>Product Designer</p></div>
+          </li>
+          <li>
+            <img src="assets/team/bhavananthan-m.webp" alt="" width="480" height="555" loading="lazy" decoding="async">
+            <div><h3>Bhavananthan M</h3><p>Business Development Lead<br>Partnerships Lead</p></div>
+          </li>
+          <li>
+            <img src="assets/team/lithresh-p.webp" alt="" width="480" height="600" loading="lazy" decoding="async">
+            <div><h3>Lithresh P</h3><p>Data &amp; Analytics Lead<br>Product Operation Lead</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      'use strict';
 
-        <h1 class="wordmark" id="hero-title" aria-label="InsightX">Insight<span class="wordmark-x">X</span></h1>
+      const root = document.documentElement;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointer = matchMedia('(pointer: fine)');
+      const story = document.querySelector('#story');
+      const manifesto = document.querySelector('#manifesto');
+      const about = document.querySelector('#team');
+      const nav = document.querySelector('.site-nav');
+      const logo = nav.querySelector('.nav-logo');
+      const navLinks = [...nav.querySelectorAll('.nav-links a')];
+      const navCta = nav.querySelector('.nav-cta');
+      const heroTitle = document.querySelector('.hero-title');
+      const letters = heroTitle.querySelector('.letters');
+      const icons = heroTitle.querySelector('.icons');
+      const plane = document.querySelector('.plane');
+      const process = document.querySelector('.process');
+      const processWords = [...process.querySelectorAll('.word')];
+      const subline = process.querySelector('.subline');
+      const processCta = process.querySelector('.process-cta');
+      const cards = document.querySelector('.cards');
+      const sky = document.querySelector('.sky');
+      const plate = sky.querySelector('.sky-plate');
+      const video = sky.querySelector('.sky-video');
+      const camera = sky.querySelector('.camera');
+      const skyWords = [...sky.querySelectorAll('.word')];
+      const blackout = document.querySelector('.blackout');
+      const track = manifesto.querySelector('.manifesto-track');
+      const reveals = [...track.querySelectorAll('[data-reveal]')];
+      const svgNamespace = 'http://www.w3.org/2000/svg';
 
-        <div class="hero-footer">
-          <p>Research. Strategy. Product.</p>
-          <a href="#team">MEET THE TEAM <span aria-hidden="true">↓</span></a>
-        </div>
-        <span class="hero-index" aria-hidden="true">IX—01</span>
-      </section>
+      const source = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+      const stickerSheet = 'hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png';
+      const skyVideo = source + 'hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4';
 
-      <section class="intro section-pad" aria-labelledby="intro-title">
-        <div class="section-label"><span>01</span><span>WHY INSIGHTX</span></div>
-        <div class="intro-copy">
-          <h2 id="intro-title">Better questions.<br /><span>Clearer next steps.</span></h2>
-          <p>InsightX brings research, strategic thinking and digital craft into one team. We help turn scattered signals into a shared view of what matters—and what to do next.</p>
-        </div>
-      </section>
+      function image(file, width) {
+        return 'url("https://images.higgs.ai/?default=1&output=webp&url=' +
+          encodeURIComponent(source + file) + '&w=' + width + '&q=85")';
+      }
 
-      <section class="team section-pad" id="team" aria-labelledby="team-title">
-        <div class="section-heading">
-          <div class="section-label"><span>02</span><span>THE COLLECTIVE RESUME</span></div>
-          <h2 id="team-title">A team built to<br />connect the dots<span class="accent-dot">.</span></h2>
-          <p class="section-aside">One connected practice, from the first question to the thing people can use.</p>
-        </div>
+      root.style.setProperty('--sky-plate', image('hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png', 2400));
+      root.style.setProperty('--camera', image('hf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png', 1400));
+      root.style.setProperty('--stickers-large', image(stickerSheet, 1200));
+      root.style.setProperty('--stickers', image(stickerSheet, 700));
 
-        <div class="resume-list">
-          <article class="resume-row">
-            <span class="row-index">01</span>
-            <div class="resume-role"><h3>Research &amp; insight</h3><p>Find the signal in what people say, do and need.</p></div>
-            <ul class="skill-list" aria-label="Research skills"><li>Discovery</li><li>Interviews</li><li>Synthesis</li></ul>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="resume-row">
-            <span class="row-index">02</span>
-            <div class="resume-role"><h3>Strategy &amp; direction</h3><p>Make the opportunity clear and the choices useful.</p></div>
-            <ul class="skill-list" aria-label="Strategy skills"><li>Positioning</li><li>Priorities</li><li>Roadmaps</li></ul>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="resume-row">
-            <span class="row-index">03</span>
-            <div class="resume-role"><h3>Product &amp; experience</h3><p>Shape ideas into intuitive, testable experiences.</p></div>
-            <ul class="skill-list" aria-label="Product skills"><li>UX</li><li>Prototyping</li><li>Service design</li></ul>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="resume-row">
-            <span class="row-index">04</span>
-            <div class="resume-role"><h3>Data &amp; delivery</h3><p>Connect evidence, measures and practical next moves.</p></div>
-            <ul class="skill-list" aria-label="Data and delivery skills"><li>Measurement</li><li>Experiments</li><li>Handoff</li></ul>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </article>
-        </div>
-        <p class="team-note">A collective view of the team’s disciplines. Add individual names and biographies when ready.</p>
-      </section>
+      const cropBoxes = {
+        conch: [.109, .121, .430, .422],
+        pearl: [.625, .152, .863, .395],
+        capsule: [.094, .656, .418, .793]
+      };
 
-      <section class="work section-pad" id="work" aria-labelledby="work-title">
-        <div class="section-heading work-heading">
-          <div class="section-label"><span>03</span><span>SELECTED WORK</span></div>
-          <h2 id="work-title">Ways we turn<br />insight into action<span class="accent-dot">.</span></h2>
-          <p class="section-aside">Representative engagement formats. Replace these with published case studies as they become available.</p>
-        </div>
+      function crop(element, [x0, y0, x1, y1]) {
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        element.style.backgroundSize = (100 / dx) + '% ' + (100 / dy) + '%';
+        element.style.backgroundPosition = (100 * x0 / (1 - dx)) + '% ' + (100 * y0 / (1 - dy)) + '%';
+        if (element.classList.contains('object')) element.style.aspectRatio = dx / dy;
+      }
 
-        <div class="work-grid">
-          <article class="work-card">
-            <div class="work-card-top"><span>01 / DISCOVER</span><span class="work-glyph" aria-hidden="true">◌</span></div>
-            <h3>Map the<br />real question.</h3>
-            <p>Bring research, stakeholder perspectives and open questions into one useful view of the opportunity.</p>
-            <span class="work-type">RESEARCH SPRINT</span>
-          </article>
-          <article class="work-card work-card-dark">
-            <div class="work-card-top"><span>02 / DECIDE</span><span class="work-glyph" aria-hidden="true">↗</span></div>
-            <h3>Choose a<br />clear direction.</h3>
-            <p>Compare ideas against what matters, align around a direction and make the trade-offs visible.</p>
-            <span class="work-type">STRATEGY SESSION</span>
-          </article>
-          <article class="work-card work-card-lime">
-            <div class="work-card-top"><span>03 / MAKE</span><span class="work-glyph" aria-hidden="true">✳</span></div>
-            <h3>Make the next<br />move tangible.</h3>
-            <p>Shape an early concept, test the experience and give the team a practical path to delivery.</p>
-            <span class="work-type">PROTOTYPE LOOP</span>
-          </article>
-        </div>
-      </section>
+      crop(plane, [.594, .613, .891, .816]);
+      crop(camera, [.148, .141, .879, .809]);
+      for (const element of track.querySelectorAll('[data-sprite]')) {
+        crop(element, cropBoxes[element.dataset.sprite]);
+      }
 
-      <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
-        <div class="section-label"><span>04</span><span>START A CONVERSATION</span></div>
-        <div class="contact-main">
-          <h2 id="contact-title">What are you<br />trying to make clear<span class="accent-dot">?</span></h2>
-          <p>Bring us the question you’re working through. We’ll help find a useful place to begin.</p>
-          <a class="contact-button" href="mailto:?subject=Let%E2%80%99s%20talk%20with%20InsightX">GET IN TOUCH <span aria-hidden="true">↗</span></a>
-          <p class="contact-note">Add your preferred team email or booking link before publishing.</p>
-        </div>
-      </section>
-    </main>
+      const projects = [
+        { title: 'FINNA', image: 'assets/finna-screen.webp' },
+        { title: 'RIT Resources', image: 'assets/rit-resources-screen.webp', href: 'https://reware.base44.app/' },
+        { title: 'EduChain', image: 'assets/educhain-screen.webp', href: 'https://edu-chain-1dag.vercel.app/' }
+      ];
 
-    <footer class="site-footer">
-      <a class="small-brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">IX</span><span>InsightX</span></a>
-      <p>Independent thinking. Shared direction.</p>
-      <div class="footer-right"><span>© <span id="year">2026</span> INSIGHTX</span><a href="#top">BACK TO TOP ↑</a></div>
-    </footer>
-  </body>
+      const cardProjectOrder = [0, 1, 2, 0, 2, 1, 1, 2, 0, 1, 0, 2];
+
+      const cardElements = cardProjectOrder.map(projectIndex => {
+        const { title, image, href } = projects[projectIndex];
+        const card = document.createElement(href ? 'a' : 'div');
+        card.className = 'card';
+        card.dataset.project = title;
+        card.setAttribute('aria-hidden', 'true');
+        if (href) {
+          card.href = href;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+          card.tabIndex = -1;
+        }
+
+        const preview = document.createElement('img');
+        preview.src = image;
+        preview.alt = '';
+        preview.decoding = 'async';
+        preview.draggable = false;
+
+        const name = document.createElement('span');
+        name.className = 'card-name';
+        name.textContent = title;
+        card.append(preview, name);
+        cards.append(card);
+        return card;
+      });
+
+      const iconRows = [
+        ['........k', '......kkb', '....kkwkb', '..kkwwkb.', 'kkwwwkbb.', '..kkkbb..', '....kb...', '....k....', '.........'],
+        ['...kkk...', '..kbwbk..', '.kbwbwbk.', 'kbwbwbwbk', 'kwbwbwbwk', '.kbwbwbk.', '..kbbbk..', '...kkk...', '.........'],
+        ['....k....', '....kb...', '....kbb..', '...wkbbb.', '..wwkbbb.', '....k....', 'kkkkkkkkk', '.kpppppk.', '..kkkkk..'],
+        ['...kkk...', '..kbbbk..', '...kwk...', '...kbk...', '...kwk...', '...kbk...', '..kwwwk..', '..kbbbk..', '.kkkkkkk.'],
+        ['.........', '...kkk..k', '..kbbbkkk', '.kbwbbbbk', 'kbbbbbkkk', '.kbbbbk.k', '..kkkk...', '.........', '.........'],
+        ['.........', '...kkk...', '..kbbbk..', '.kbwwbbk.', 'kbw..kbbk', 'kb....kbk', 'bbbbbbbbb', 'kkkkkkkkk', '.........'],
+        ['....p....', '.p..k..p.', '...kpk...', '..kpppk..', 'pkpppppkp', '..kpppk..', '...kpk...', '.p..k..p.', '....p....']
+      ];
+
+      const palette = { k: '#1F2430', b: '#7DA3BB', w: '#FFF', p: '#DDAD95' };
+      const pixelIcons = iconRows.map(rows => {
+        const icon = document.createElementNS(svgNamespace, 'svg');
+        icon.setAttribute('viewBox', '0 0 9 9');
+        icon.setAttribute('shape-rendering', 'crispEdges');
+        rows.forEach((row, y) => {
+          [...row].forEach((color, x) => {
+            if (color === '.') return;
+            const cell = document.createElementNS(svgNamespace, 'rect');
+            cell.setAttribute('x', x);
+            cell.setAttribute('y', y);
+            cell.setAttribute('width', 1.02);
+            cell.setAttribute('height', 1.02);
+            cell.setAttribute('fill', palette[color]);
+            icon.append(cell);
+          });
+        });
+        icons.append(icon);
+        return icon;
+      });
+
+      function splitText(element, stagger = false) {
+        const content = element.textContent;
+        const spans = Array.from(content, (character, index) => {
+          const span = document.createElement('span');
+          span.textContent = character;
+          if (stagger) span.style.setProperty('--letter-index', index);
+          return span;
+        });
+        element.replaceChildren(...spans);
+        return spans;
+      }
+
+      const heroLetters = splitText(letters);
+      for (const word of track.querySelectorAll('.manifesto-word')) {
+        const spoken = document.createElement('span');
+        spoken.className = 'sr-only';
+        spoken.textContent = word.textContent;
+        for (const letter of splitText(word, true)) {
+          letter.className = 'character';
+          letter.setAttribute('aria-hidden', 'true');
+        }
+        word.prepend(spoken);
+      }
+
+      const desktopScatter = [[.08, .46, -20], [.20, .86, -12], [.80, .84, 14], [.38, 1.04, -8], [.92, .42, 16], [.62, 1.04, 9]];
+      const mobileScatter = [[.06, .60, -20], [.45, .66, 12], [.94, .60, 16], [.22, .93, -14], [.72, .96, 9], [.50, 1.3, 0]];
+      const cardStarts = [.63, .70, .60, .80, .86, .53];
+      const flight = [
+        [.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55],
+        [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1, 21.5, 45],
+        [1.07, 22.5, 51.5], [1.15, 27, 52]
+      ];
+      const skyDelays = [0, .12, .24, .45, .57, .69, .81];
+      const storyAnchors = { '#work': .20, '#process': .20, '#collections': .41, '#product': .74 };
+      const oldAnchors = { '#gallery': '#work', '#projects': '#collections', '#about': '#team' };
+
+      const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(value, high));
+      const mix = (a, b, amount) => a + (b - a) * amount;
+      const range = (value, start, end) => clamp((value - start) / (end - start));
+      const easeOut = value => 1 - (1 - value) ** 3;
+      const easeInOut = value => value < .5 ? 4 * value ** 3 : 1 - (-2 * value + 2) ** 3 / 2;
+      const backOut = value => 1 + 2.15 * (value - 1) ** 3 + 1.15 * (value - 1) ** 2;
+      const chase = (weight, dt) => 1 - (1 - weight) ** (dt / 16.67);
+      const radiansToDegrees = 180 / Math.PI;
+      const blendPose = (from, to, amount) => from.map((value, index) => mix(value, to[index], amount));
+
+      function glide(value) {
+        if (value === 0 || value === 1) return value;
+        let low = 0;
+        let high = 1;
+        for (let iteration = 0; iteration < 12; iteration++) {
+          const t = (low + high) / 2;
+          const inv = 1 - t;
+          const x = 3 * inv ** 2 * t * .25 + 3 * inv * t ** 2 * .2 + t ** 3;
+          if (x < value) low = t;
+          else high = t;
+        }
+        const t = (low + high) / 2;
+        return 3 * (1 - t) ** 2 * t * .75 + 3 * (1 - t) * t ** 2 + t ** 3;
+      }
+
+      let W, H, mobile, navUnit, heroSize, iconSize, cardWidth;
+      let letterWidths, flightPoints, storyTop, storyLength, manifestoTop, manifestoLength;
+      let trackWidth, revealOffsets, fan, scatter, pile, restingWheel;
+      let displayedCards = [];
+      let smoothedY = scrollY;
+      let targetY = scrollY;
+      let lastWheel = -Infinity;
+      let lastFrame = performance.now();
+      let processStarted = null;
+      let skyStarted = null;
+      let skyProgress = 0;
+      let wheelSettled = false;
+      let introFinished = false;
+      let videoWanted = false;
+      let nextReveal = 0;
+      let activeNav = '';
+
+      function iconRunWidth(count) {
+        return count ? iconSize * (count + (count - 1) * .2) : 0;
+      }
+
+      function arcStep(radius) {
+        return 2 * Math.asin(1.05 * cardWidth / (2 * radius));
+      }
+
+      function fanPose(index) {
+        if (index >= 6) return [W * .5, H * 1.4, 0, 1, 0];
+        const radius = mobile ? W * 1.35 : 1250 * W / 1440;
+        const angle = (index - 2.5) * arcStep(radius);
+        return [
+          W * (mobile ? .5 : .53) + radius * Math.sin(angle),
+          H * .86 + radius * (1 - Math.cos(angle)) + (mobile ? cardWidth * .2 : 0),
+          angle * radiansToDegrees, 1, 1
+        ];
+      }
+
+      function scatterPose(index) {
+        if (index >= 6) return fan[index];
+        const [x, y, angle] = (mobile ? mobileScatter : desktopScatter)[index];
+        const lift = H < 500 && y < .1 ? .08 : 0;
+        return [W * x, H * (y - lift), angle, 1, 1];
+      }
+
+      function pilePose(index) {
+        return [
+          W * .5 + (index % 3 - 1) * cardWidth * .08,
+          H * .62 + ((index * 7) % 5 - 2) * cardWidth * .04,
+          (index % 2 ? -1 : 1) * (4 + index * 1.3), 1, 1
+        ];
+      }
+
+      function wheelPose(index, rotation) {
+        const radius = mobile ? W * 1.2 : 900 * W / 1440;
+        const slot = ((index + rotation) % 12 + 12) % 12 - 5.5;
+        const angle = slot * arcStep(radius);
+        const degrees = angle * radiansToDegrees;
+        return [
+          W * .5 + radius * Math.sin(angle),
+          H * (mobile ? .76 : .82) + radius * (1 - Math.cos(angle)),
+          degrees, 1, Math.abs(degrees) < 62 ? 1 : 0
+        ];
+      }
+
+      function resize() {
+        W = motion.matches ? root.clientWidth : innerWidth;
+        H = motion.matches ? root.clientHeight : innerHeight;
+        mobile = W < 820 && W < H * 1.1;
+        navUnit = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
+        heroSize = mobile ? Math.min(W * .12, H * .09) : Math.min(W * .074, H * .135);
+        iconSize = heroSize * .62;
+        cardWidth = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
+
+        const units = {
+          u: Math.min(W / 1440, H / 800),
+          n: navUnit,
+          hfs: heroSize,
+          ic: iconSize,
+          pfs: mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062),
+          sfs: mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078),
+          mfs: mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1),
+          camw: mobile ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36)
+        };
+        for (const [name, value] of Object.entries(units)) root.style.setProperty('--' + name, value + 'px');
+        root.classList.toggle('mobile', mobile);
+        cards.style.setProperty('--cw', cardWidth);
+
+        let prefix = 0;
+        letterWidths = [0, ...heroLetters.map(letter => prefix += letter.getBoundingClientRect().width)];
+        const firstIconX = (W - iconRunWidth(pixelIcons.length)) / 2 + iconSize / 2;
+        flightPoints = flight.map(([time, x, y]) => [time, W * x / 100, H * y / 100]);
+        flightPoints.push([1.27, firstIconX, heroTitle.offsetTop + heroSize / 2]);
+
+        storyTop = story.offsetTop;
+        storyLength = Math.max(1, story.offsetHeight - H);
+        manifestoTop = manifesto.offsetTop;
+        manifestoLength = Math.max(1, manifesto.offsetHeight - H);
+        trackWidth = track.offsetWidth;
+        const trackLeft = track.getBoundingClientRect().left;
+        revealOffsets = reveals.map(item => item.getBoundingClientRect().left - trackLeft);
+        fan = cardElements.map((_, index) => fanPose(index));
+        scatter = cardElements.map((_, index) => scatterPose(index));
+        pile = cardElements.map((_, index) => pilePose(index));
+        restingWheel = cardElements.map((_, index) => wheelPose(index, -3));
+        displayedCards = [];
+        introFinished = false;
+      }
+
+      function catmullRom(a, b, c, d, t) {
+        return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 +
+          (3 * b - a - 3 * c + d) * t ** 3);
+      }
+
+      function flightPosition(time) {
+        const last = flightPoints.length - 1;
+        let index = flightPoints.findIndex(point => point[0] > time) - 1;
+        if (index < 0) index = time <= flightPoints[0][0] ? 0 : last - 1;
+        const a = flightPoints[Math.max(0, index - 1)];
+        const b = flightPoints[index];
+        const c = flightPoints[index + 1];
+        const d = flightPoints[Math.min(last, index + 2)];
+        const t = range(time, b[0], c[0]);
+        return [catmullRom(a[1], b[1], c[1], d[1], t), catmullRom(a[2], b[2], c[2], d[2], t)];
+      }
+
+      function renderPlane(time) {
+        if (time < .33 || time >= 1.33) {
+          plane.style.opacity = 0;
+          return;
+        }
+        const [x, y] = flightPosition(time);
+        const [fromX, fromY] = flightPosition(Math.min(time, 1.27) - .004);
+        const [toX, toY] = flightPosition(Math.min(time + .004, 1.27));
+        const landing = range(time, 1.27, 1.33);
+        const rotation = Math.atan2(toY - fromY, toX - fromX) * radiansToDegrees + 18;
+        plane.style.opacity = 1 - landing;
+        plane.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + rotation + 'deg) scale(' + mix(1, .6, landing) + ')';
+      }
+
+      const letterCounts = [0];
+      for (const letter of heroLetters) {
+        letterCounts.push(letterCounts.at(-1) + Number(letter.textContent !== ' '));
+      }
+      const totalLetters = letterCounts.at(-1);
+
+      function renderHeadline(time) {
+        if (introFinished) return;
+        const progress = range(time, 1.9, 5.2) * heroLetters.length;
+        const step = Math.floor(progress);
+        const next = Math.min(step + 1, heroLetters.length);
+        const blend = glide(progress - step);
+        const remaining = index => Math.ceil(pixelIcons.length * (totalLetters - letterCounts[index]) / totalLetters);
+        const before = remaining(step);
+        const after = remaining(next);
+        const iconGap = iconSize * .32;
+        const width = (index, count) => letterWidths[index] + iconRunWidth(count) + (index && count ? iconGap : 0);
+        const fromLeft = (W - width(step, before)) / 2;
+        const toLeft = (W - width(next, after)) / 2;
+        letters.style.left = mix(fromLeft, toLeft, blend) + 'px';
+
+        heroLetters.forEach((letter, index) => {
+          const wipe = range(progress - index, .32, .90);
+          letter.style.opacity = wipe > 0 ? 1 : 0;
+          letter.style.clipPath = 'inset(0 ' + ((1 - wipe) * 100) + '% 0 0)';
+        });
+
+        const fromFirstIcon = pixelIcons.length - before;
+        const toFirstIcon = pixelIcons.length - after;
+        pixelIcons.forEach((icon, index) => {
+          if (index < fromFirstIcon || time < 1.27) {
+            icon.style.opacity = 0;
+            return;
+          }
+          const startX = fromLeft + letterWidths[step] + (step ? iconGap : 0) + (index - fromFirstIcon) * iconSize * 1.2;
+          const endX = toLeft + letterWidths[next] + (next ? iconGap : 0) + (index - toFirstIcon) * iconSize * 1.2;
+          const consumed = index < toFirstIcon;
+          icon.style.left = (consumed ? startX : mix(startX, endX, blend)) + 'px';
+
+          if (time < 1.9) {
+            const delay = index ? .03 + (index - 1) * .07 : 0;
+            const elapsed = time - 1.27 - delay;
+            const size = index ? backOut(range(elapsed, 0, .32)) : 1;
+            icon.style.opacity = range(elapsed, 0, index ? .12 : .06);
+            icon.style.transform = 'scale(' + size + ')';
+          } else if (consumed) {
+            const squash = range(progress - step, 0, .45);
+            const disappear = range(progress - step, .45, 1);
+            const rotation = -28 * squash - 62 * disappear;
+            icon.style.opacity = 1 - disappear;
+            icon.style.filter = 'brightness(' + (1 - squash) + ')';
+            icon.style.transform = 'rotate(' + rotation + 'deg) scale(' + mix(1, 1.25, squash) + ',' + mix(1, .16, squash) + ')';
+          } else {
+            icon.style.opacity = 1;
+            icon.style.filter = '';
+            icon.style.transform = '';
+          }
+        });
+        introFinished = step === heroLetters.length;
+      }
+
+      function renderNavIntro(time) {
+        logo.style.opacity = easeOut(range(time, .15, .35));
+        navLinks.forEach((link, index) => {
+          const shift = index * .03;
+          const progress = easeOut(range(time, .20 + shift, .42 + shift));
+          link.style.opacity = progress;
+          link.style.transform = 'translateY(' + (6 * (1 - progress)) + 'px)';
+        });
+        const wipe = (1 - easeOut(range(time, .23, .42))) * 100;
+        navCta.style.clipPath = wipe ? 'inset(0 0 0 ' + wipe + '% round ' + 12 * navUnit + 'px)' : '';
+      }
+
+      function renderHero(rawY, time) {
+        const top = heroTitle.offsetTop - rawY + storyTop;
+        const navHeight = 86 * navUnit;
+        heroTitle.style.opacity = range(top, navHeight + .55 * heroSize, navHeight + 1.9 * heroSize);
+        renderPlane(time);
+        renderHeadline(time);
+      }
+
+      function targetCard(index, p, time) {
+        if (p < .004 && index < 6 && time < cardStarts[index] + .7) {
+          const rise = backOut(range(time, cardStarts[index], cardStarts[index] + .7));
+          const [x, y, angle] = fan[index];
+          return [x, mix(H + cardWidth * 1.2, y, rise), mix(8, angle, rise), 1, 1];
+        }
+        if (p <= .085) return blendPose(fan[index], scatter[index], easeInOut(range(p, .004, .085)));
+        if (p < .31) return blendPose(scatter[index], pile[index], easeInOut(range(p, .21, .31)));
+        if (p < .41) return blendPose(pile[index], wheelPose(index, 0), glide(range(p, .31, .41)));
+        if (p < .57) return wheelPose(index, -3 * easeInOut(range(p, .41, .57)));
+        return restingWheel[index];
+      }
+
+      function drawCards(poses, canOpenProjects) {
+        const accessible = new Map();
+        const focused = document.activeElement;
+
+        poses.forEach(([x, y, angle, scale, opacity], index) => {
+          const card = cardElements[index];
+          card.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'deg) scale(' + scale + ')';
+          card.style.opacity = clamp(opacity);
+          const visible = canOpenProjects && opacity > .65 &&
+            x > cardWidth * .26 && x < W - cardWidth * .26 &&
+            y > cardWidth * .55 && y - cardWidth * .54 < H - 12;
+          card.toggleAttribute('data-visible', visible);
+          if (!visible) return;
+
+          const title = card.dataset.project;
+          if (!accessible.has(title) || focused === card) accessible.set(title, card);
+        });
+
+        for (const card of cardElements) {
+          const shown = accessible.get(card.dataset.project) === card;
+          if (shown) card.removeAttribute('aria-hidden');
+          else card.setAttribute('aria-hidden', 'true');
+          if (card.hasAttribute('href')) card.tabIndex = shown ? 0 : -1;
+        }
+      }
+
+      function renderCards(p, rawY, time, dt) {
+        const targets = cardElements.map((_, index) => targetCard(index, p, time));
+        displayedCards = targets.map((target, index) => {
+          if (p < .001 || !displayedCards[index]) return target;
+          const weight = .055 + index % 4 * .008;
+          return blendPose(displayedCards[index], target, chase(weight, dt));
+        });
+        drawCards(displayedCards, p < .62 && rawY < storyTop + storyLength * .62 && skyProgress < .01);
+
+        if (p < .57) wheelSettled = false;
+        else if (!wheelSettled) {
+          wheelSettled = displayedCards.every(([x, y, angle], index) => {
+            const [tx, ty, targetAngle] = restingWheel[index];
+            return Math.hypot(x - tx, y - ty) <= 3 && Math.abs(angle - targetAngle) <= 1;
+          });
+        }
+      }
+
+      function unveil(element, time, delay, duration, lift, blur = 0) {
+        const progress = easeOut(range(time, delay, delay + duration));
+        element.style.opacity = progress;
+        element.style.transform = progress === 1 ? '' : 'translateY(' + lift * (1 - progress) + (blur ? 'em)' : 'px)');
+        element.style.filter = blur && progress < 1 ? 'blur(' + blur * (1 - progress) + 'px)' : '';
+      }
+
+      function renderProcess(p, time) {
+        if (p < .05) processStarted = null;
+        if (p > .078 && processStarted === null) processStarted = time;
+        const opacity = range(p, .05, .075);
+        process.style.opacity = opacity;
+        process.style.visibility = opacity ? 'visible' : 'hidden';
+        process.inert = processStarted === null || time - processStarted < .85 || skyProgress > .9;
+
+        const elapsed = processStarted === null ? -1 : time - processStarted;
+        processWords.forEach((word, index) => unveil(word, elapsed, index * .11, .55, .35, 6));
+        unveil(subline, elapsed, .7, .5, 8);
+        unveil(processCta, elapsed, .85, .5, 8);
+      }
+
+      video.addEventListener('playing', () => {
+        video.classList.toggle('playing', videoWanted);
+      });
+
+      function playSky(wanted) {
+        if (wanted === videoWanted) return;
+        videoWanted = wanted;
+        if (wanted) {
+          if (!video.hasAttribute('src')) video.src = skyVideo;
+          video.playbackRate = .6;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          video.classList.remove('playing');
+        }
+      }
+
+      function renderSky(p, rawY, time, dt) {
+        const requested = range(p, .62, .74);
+        const target = wheelSettled ? (requested > .999 ? 1 : requested) : 0;
+        skyProgress = mix(skyProgress, target, chase(.09, dt));
+        if (Math.abs(skyProgress - target) < .001) skyProgress = target;
+        const visible = skyProgress > 0;
+        sky.style.visibility = visible ? 'visible' : 'hidden';
+        playSky(visible && rawY < manifestoTop);
+        if (!visible) {
+          skyStarted = null;
+          blackout.style.opacity = 0;
+          return;
+        }
+
+        const growth = easeInOut(skyProgress);
+        const insetX = (1 - (mobile ? .42 : .17)) * 50;
+        const insetY = (1 - (mobile ? .16 : .20)) * 50;
+        const shiftY = mobile ? 6 : 12;
+        const remainder = 1 - growth;
+        sky.style.clipPath = 'inset(' + [
+          (insetY - shiftY) * remainder, insetX * remainder,
+          (insetY + shiftY) * remainder, insetX * remainder
+        ].map(value => value + '%').join(' ') + ' round ' + 14 * remainder + 'px)';
+        plate.style.transform = video.style.transform = 'scale(' + mix(1.18, 1, growth) + ')';
+
+        if (skyProgress === 1 && skyStarted === null) skyStarted = time;
+        if (target < 1 && skyProgress < .9) skyStarted = null;
+        const elapsed = skyStarted === null ? -1 : time - skyStarted;
+        skyWords.forEach((word, index) => unveil(word, elapsed, skyDelays[index], .6, .3, 6));
+
+        const turn = range(p, .74, .88);
+        const yaw = mix(-10, 10, turn) * growth;
+        const bob = Math.sin(time * 1.6) * 6 * navUnit * growth;
+        const zoom = range(p, .88, .97) ** 1.6 * range(skyProgress, .90, 1);
+        const scale = mix(.5, 1, growth) * (1 + zoom ** 2 * 28);
+        camera.style.transform = 'translateY(' + bob + 'px) perspective(900px) scale(' + scale + ') rotateY(' + yaw + 'deg)';
+        blackout.style.opacity = range(zoom, .45, .85);
+      }
+
+      function renderManifesto(y) {
+        const progress = range(y, manifestoTop, manifestoTop + manifestoLength);
+        const x = mix(W * (mobile ? .08 : .06), W * .9 - trackWidth, progress);
+        track.style.transform = 'translate3d(' + x + 'px,-50%,0)';
+        if (y < manifestoTop - H * .2) return;
+
+        const threshold = W * (mobile ? .92 : .86);
+        while (nextReveal < reveals.length && x + revealOffsets[nextReveal] < threshold) {
+          reveals[nextReveal].classList.add('revealed');
+          nextReveal++;
+        }
+      }
+
+      function updateNav(p, rawY) {
+        document.body.classList.toggle('dark-nav', rawY >= manifestoTop || (!motion.matches && p > .985));
+        const destination = rawY + 1 >= about.offsetTop ? '#team' :
+          rawY >= manifestoTop ? '#manifesto' :
+          (motion.matches ? rawY >= sky.offsetTop - H * .25 : p >= .62) ? '#product' :
+          (motion.matches ? rawY >= storyTop + H * .6 : p >= .075) ? '#work' : '#top';
+
+        if (destination === activeNav) return;
+        activeNav = destination;
+        const candidates = navLinks.filter(link => link.hash === destination);
+        const active = candidates.find(link => link === document.activeElement) || candidates[0];
+        for (const link of navLinks) {
+          if (link === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+
+      function applyMotionPreference() {
+        root.classList.toggle('motion-ready', !motion.matches);
+        resize();
+        if (!motion.matches) return;
+
+        for (const element of [logo, navCta, heroTitle, letters, plane, process, sky, camera, plate, video, blackout, track,
+          ...navLinks, ...heroLetters, ...processWords, ...skyWords, subline, processCta]) {
+          element.style.removeProperty('opacity');
+          element.style.removeProperty('transform');
+          element.style.removeProperty('visibility');
+          element.style.removeProperty('filter');
+          element.style.removeProperty('clip-path');
+        }
+        letters.style.removeProperty('left');
+        for (const icon of pixelIcons) icon.style.opacity = 0;
+        process.inert = false;
+        playSky(false);
+        if (video.hasAttribute('src')) {
+          video.removeAttribute('src');
+          video.load();
+        }
+        skyProgress = 0;
+        skyStarted = null;
+        wheelSettled = false;
+        processStarted = null;
+        drawCards(fan, true);
+      }
+
+      function frame(now) {
+        const time = now / 1000;
+        const dt = Math.min(now - lastFrame, 100);
+        const rawY = scrollY;
+        lastFrame = now;
+
+        if (motion.matches) {
+          smoothedY = targetY = rawY;
+          updateNav(0, rawY);
+        } else {
+          if (now - lastWheel > 250) targetY = rawY;
+          smoothedY = finePointer.matches ? mix(smoothedY, targetY, chase(.06, dt)) : rawY;
+          if (Math.abs(smoothedY - targetY) < .5) smoothedY = targetY;
+          const progress = range(smoothedY, storyTop, storyTop + storyLength);
+
+          if (time < .6 || logo.style.opacity !== '1') renderNavIntro(time);
+          renderHero(rawY, time);
+          renderCards(progress, rawY, time, dt);
+          renderProcess(progress, time);
+          renderSky(progress, rawY, time, dt);
+          renderManifesto(smoothedY);
+          updateNav(progress, rawY);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      addEventListener('wheel', event => {
+        if (motion.matches || !finePointer.matches || event.ctrlKey || !event.cancelable || !event.deltaY ||
+          event.defaultPrevented) return;
+        event.preventDefault();
+        const now = performance.now();
+        if (now - lastWheel > 250) targetY = scrollY;
+        lastWheel = now;
+        const units = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? H : 1;
+        const limit = document.scrollingElement.scrollHeight - H;
+        targetY = clamp(targetY + event.deltaY * units * .75, 0, limit);
+        scrollTo(0, targetY);
+      }, { passive: false });
+
+      function jumpToAnchor(hash) {
+        lastWheel = -Infinity;
+        const anchor = oldAnchors[hash] || hash;
+        const progress = storyAnchors[anchor];
+        if (progress !== undefined && !motion.matches) {
+          scrollTo(0, Math.ceil(storyTop + progress * storyLength));
+        } else if (anchor === '#work' || anchor === '#collections') {
+          scrollTo(0, Math.ceil(storyTop + H * .6));
+        } else {
+          const destination = document.getElementById(anchor.slice(1));
+          destination?.scrollIntoView();
+          if (destination === about) about.focus({ preventScroll: true });
+        }
+      }
+
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        jumpToAnchor(link.hash);
+      });
+
+      addEventListener('hashchange', () => {
+        jumpToAnchor(location.hash || '#top');
+      });
+
+      applyMotionPreference();
+      if (location.hash && location.hash !== '#top') jumpToAnchor(location.hash);
+      addEventListener('resize', applyMotionPreference);
+      motion.addEventListener('change', applyMotionPreference);
+      document.fonts.ready.then(() => {
+        applyMotionPreference();
+        if (location.hash && (location.hash in oldAnchors || location.hash in storyAnchors)) jumpToAnchor(location.hash);
+      });
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
 </html>
